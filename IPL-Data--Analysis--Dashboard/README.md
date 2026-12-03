@@ -37,7 +37,8 @@ Node.js is needed only for the JavaScript tests, not dashboard use. The Python b
 - `dashboard.template.html`, `analytics.js`: dashboard source and calculations.
 - `build_dashboard.py`: validates and embeds CSV records.
 - `ipl-matches.csv`: original supplied match-level data.
-- `IPL.ipynb` and PNGs: original historical notebook and plots, preserved for reference. Use the corrected dashboard for current calculations.
+- `charts/`: original historical PNG snapshots (one copy each), retained for portfolio reference. Some use legacy calculations; use the corrected dashboard for current statistics.
+- The obsolete notebook and duplicated project folder were removed; previous versions remain in Git history.
 - `tests/`: reproducibility and calculation tests.
 
 ## Deployment

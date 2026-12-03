@@ -25,6 +25,9 @@ Source repository commit 337fa5ba0950c7185fed7c0fbe4b842cd8676c0c. Original data
 - Eden Gardens: 77 matches under that exact venue name.
 - MI vs CSK: 34 matches in the dataset.
 
-Python tests and JavaScript regression checks validate the match totals, outcomes, season counts, franchise aliases, margins, head-to-head filter and deterministic build. Legacy notebook and images are retained as historical material; not re-executed or endorsed as corrected calculations.
+Python tests and JavaScript regression checks validate the match totals, outcomes, season counts, franchise aliases, margins, head-to-head filter and deterministic build. Legacy images are organized in `charts/` as historical material; not re-executed or endorsed as corrected calculations.
 
 UI script regression tests: `node tests/test_ui.js` (simulated DOM; full visual browser verification unavailable in the test environment).
+
+## Repository cleanup
+The previous upload nested the entire updated project inside an older project. Verified identical CSV, notebook and PNG copies. Moved the dashboard, source, tests and documentation to the root; retained one CSV and one set of eleven charts, removed both obsolete notebook copies, and removed redundant nested files.
