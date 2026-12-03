@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IPL Match Analytics | Ankit Raj</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101829;color:#e9eef9;font:15px system-ui,sans-serif}main{max-width:1250px;margin:auto;padding:24px}header{padding:12px 0 24px;border-bottom:1px solid #31415d}h1{font-size:clamp(26px,4vw,44px);margin:8px 0}h2{font-size:19px;margin:0 0 15px}p,small{color:#aebcd1} .eyebrow{color:#68e4ce;font-weight:bold;letter-spacing:2px} .filters,.cards,.panels{display:grid;gap:16px;margin:20px 0}.filters{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}.cards{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}.panels{grid-template-columns:repeat(auto-fit,minmax(min(100%,450px),1fr))}section,.metric{background:#18243a;border:1px solid #31415d;border-radius:16px;padding:20px;min-width:0}.metric strong{display:block;font-size:32px;color:#68e4ce}label{display:block;color:#cbd6e7}select,button{width:100%;padding:11px;border-radius:8px;background:#233550;color:white;border:1px solid #536782;margin-top:6px}button{cursor:pointer;background:#125e64}button:focus-visible,select:focus-visible{outline:3px solid #68e4ce}.bar{display:grid;grid-template-columns:minmax(125px,1fr) 1.3fr 45px;align-items:center;gap:10px;margin:10px 0;font-size:13px}.track{background:#263651;border-radius:5px;height:12px}.fill{height:100%;background:linear-gradient(90deg,#42adcf,#68e4ce);border-radius:5px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:10px;border-bottom:1px solid #32415b;white-space:nowrap}th{color:#68e4ce}footer{padding:20px 0;color:#aebcd1} .empty{color:#aebcd1}.wide{grid-column:1/-1}
+</style></head><body><main><header><div class="eyebrow">CRICKET • HISTORICAL DATA</div><h1>IPL Match Analytics</h1><p>Explore 2008–2022 Indian Premier League match records. Filter by season, franchise and venue; compare results with transparent denominators.</p></header>
+<div class="filters"><label>Season<select id="year"></select></label><label>Franchise<select id="team"></select></label><label>Opponent (head-to-head)<select id="opponent"></select></label><label>Venue<select id="venue"></select></label><div><button id="reset">Reset filters</button><button id="download">Export filtered CSV</button></div></div>
+<div class="cards" id="kpis" aria-live="polite"></div>
+<div class="panels"><section><h2>Matches by season</h2><div id="years"></div></section><section><h2>Franchise wins</h2><div id="wins"></div></section><section><h2>Match outcomes</h2><div id="outcomes"></div></section><section><h2>Toss decision & success</h2><div id="toss"></div><small>Success rate uses only matches with a winner. Association, not causation.</small></section><section><h2>Top venues</h2><div id="venues"></div></section><section><h2>Player of the Match awards</h2><div id="players"></div></section><section><h2>Winning margins</h2><div id="margins"></div><small>Runs and wickets are different units, so they are never averaged together.</small></section><section><h2>Matches by weekday</h2><div id="weekdays"></div></section><section class="wide"><h2>Franchise performance</h2><div class="tablewrap" id="teams"></div><small>Win rate = wins / (wins + losses); no-results shown separately.</small></section><section><h2>Season finals</h2><div id="champions"></div><small>Only finals included in the active filters.</small></section><section><h2>Filtered match records</h2><div class="tablewrap" id="matches"></div><small>Latest 15 matches; CSV export includes all filtered records.</small></section></div>
+<footer>Built by Ankit Raj · Dataset snapshot, not live IPL scores. Team aliases consolidated for historical franchise comparison. Venue names kept as recorded. No ball-by-ball statistics available.</footer></main>
+<script>
+/* ANALYTICS_JS */
+const matches=/* MATCH_DATA */;
+const el=id=>document.getElementById(id);
+const safe=v=>String(v??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=v=>v===null?'—':v.toFixed(1)+'%';
+const num=v=>v===null?'—':v.toFixed(2);
+const options=(id,values,label)=>{el(id).innerHTML='<option value="">'+label+'</option>'+values.map(v=>'<option value="'+safe(v)+'">'+safe(v)+'</option>').join('')};
+const names=[...new Set(matches.flatMap(r=>[r.a,r.b]))].sort();
+options('year',[...new Set(matches.map(r=>r.year))].sort((a,b)=>b-a),'All seasons');
+options('team',names,'All franchises');options('opponent',names,'Any opponent');options('venue',[...new Set(matches.map(r=>r.venue))].sort(),'All venues');
+const bars=(id,items)=>{const max=Math.max(1,...items.map(x=>x[1]));el(id).innerHTML=items.length?items.map(([k,v])=>'<div class="bar"><span>'+safe(k)+'</span><div class="track"><div class="fill" style="width:'+100*v/max+'%"></div></div><b>'+v+'</b></div>').join(''):'<p class="empty">No matching records</p>'};
+const table=(id,headers,rows)=>{el(id).innerHTML=rows.length?'<table><thead><tr>'+headers.map(h=>'<th scope="col">'+safe(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+safe(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table>':'<p class="empty">No matching records</p>'};
+let filtered=[];
+function render(){
+ const filters=Object.fromEntries(['year','team','venue','opponent'].map(k=>[k,el(k).value]));
+ // Opponent is only meaningful with a selected distinct franchise.
+ el('opponent').disabled=!filters.team;
+ if(!filters.team||filters.opponent===filters.team){el('opponent').value='';filters.opponent='';}
+ filtered=filterMatches(matches,filters);const s=summarize(filtered);
+ el('kpis').innerHTML=[['Matches',s.total],['Decided',s.decided],['No result',s.noResult],['Toss winner won',fmt(pct(s.tossWins,s.decided))],['Franchises',s.teams.length]].map(([label,val])=>'<div class="metric"><small>'+label+'</small><strong>'+safe(val)+'</strong></div>').join('');
+ bars('years',s.years);bars('wins',s.teams.slice(0,12).map(t=>[t.name,t.wins]));bars('outcomes',s.outcomes);bars('venues',s.venues.slice(0,10));bars('players',s.players.slice(0,10));bars('weekdays',s.weekdays);
+ table('toss',['Decision','Matches','Decided','Wins','Rate'],s.toss.map(t=>[t.decision,t.total,t.decided,t.wins,fmt(pct(t.wins,t.decided))]));
+ table('margins',['Unit','Sample','Mean'],s.margins.map(m=>[m.kind,m.n,num(m.mean)]));
+ table('teams',['Franchise','Played','Won','Lost','NR','Win rate'],s.teams.map(t=>[t.name,t.played,t.wins,t.losses,t.noResult,fmt(t.rate)]));
+ table('champions',['Year','Champion'],s.champions.map(r=>[r.year,r.w]));
+ table('matches',['Date','Team 1','Team 2','Winner'],filtered.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,15).map(r=>[r.date,r.a,r.b,r.w||'No result']));
+}
+for(const id of ['year','team','venue','opponent'])el(id).addEventListener('change',render);
+el('reset').onclick=()=>{for(const id of ['year','team','venue','opponent'])el(id).value='';render()};
+el('download').onclick=()=>{const cols=['id','date','year','a','b','w','t','decision','kind','margin','venue','city','player','final'];const csvCell=v=>'"'+String(v??'').replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"';const csv=[cols.join(','),...filtered.map(r=>cols.map(k=>csvCell(r[k])).join(','))].join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='ipl-filtered.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+render();
+</script></body></html>
