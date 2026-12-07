@@ -29,7 +29,7 @@ The project demonstrates practical data analysis skills using Python and visuali
 
 ## IPL Intelligence v3 — updated project
 
-**Live dashboard:** https://ipl-intelligence-ankit-raj.ceruleansandpiper8.chatgpt.site
+**Live Dashboard:** https://ankit04raj.github.io/IPL-Data--Analysis--Dashboard/
 
 The original notebook and original dataset remain preserved. The new snapshot covers **1,243 matches, 19 seasons (2008–2026), 15 normalized franchises and 40 archive venue labels**, ending on 31 May 2026. 1,234 matches were decisive. Source: [Cricsheet IPL JSON archive](https://cricsheet.org/downloads/ipl_json.zip), [ODC Attribution License](docs/DATA_LICENSE.txt). Map outlines: [Natural Earth public domain](https://www.naturalearthdata.com/about/terms-of-use/); city points are approximate centers, not stadium coordinates.
 
