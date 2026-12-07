@@ -27,7 +27,7 @@ The project demonstrates practical data analysis skills using Python and visuali
 
 ---
 
-## IPL Intelligence v3 — updated portfolio project
+## IPL Intelligence v3 — updated project
 
 **Live dashboard:** https://ipl-intelligence-ankit-raj.ceruleansandpiper8.chatgpt.site
 
