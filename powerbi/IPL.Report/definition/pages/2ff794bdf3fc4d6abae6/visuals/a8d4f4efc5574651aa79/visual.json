@@ -1,0 +1,109 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "a8d4f4efc5574651aa79",
+  "position": {
+    "x": 24,
+    "y": 135,
+    "z": 1374,
+    "width": 1232,
+    "height": 560,
+    "tabOrder": 1374
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TeamMatches"
+                    }
+                  },
+                  "Property": "team"
+                }
+              },
+              "queryRef": "TeamMatches.team",
+              "nativeQueryRef": "team",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TeamMatches"
+                    }
+                  },
+                  "Property": "opponent"
+                }
+              },
+              "queryRef": "TeamMatches.opponent",
+              "nativeQueryRef": "opponent",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TeamMatches"
+                    }
+                  },
+                  "Property": "Played"
+                }
+              },
+              "queryRef": "TeamMatches.Played",
+              "nativeQueryRef": "Played"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TeamMatches"
+                    }
+                  },
+                  "Property": "Wins"
+                }
+              },
+              "queryRef": "TeamMatches.Wins",
+              "nativeQueryRef": "Wins"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TeamMatches"
+                    }
+                  },
+                  "Property": "Losses"
+                }
+              },
+              "queryRef": "TeamMatches.Losses",
+              "nativeQueryRef": "Losses"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TeamMatches"
+                    }
+                  },
+                  "Property": "Win %"
+                }
+              },
+              "queryRef": "TeamMatches.Win %",
+              "nativeQueryRef": "Win %"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

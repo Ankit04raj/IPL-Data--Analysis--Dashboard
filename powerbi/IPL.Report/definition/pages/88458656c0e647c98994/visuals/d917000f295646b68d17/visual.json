@@ -1,0 +1,107 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "d917000f295646b68d17",
+  "position": {
+    "x": 20,
+    "y": 102,
+    "z": 1040,
+    "width": 1236,
+    "height": 100,
+    "tabOrder": 1040
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Matches"
+                    }
+                  },
+                  "Property": "Match Count"
+                }
+              },
+              "queryRef": "Matches.Match Count",
+              "nativeQueryRef": "Match Count"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Matches"
+                    }
+                  },
+                  "Property": "Total Seasons"
+                }
+              },
+              "queryRef": "Matches.Total Seasons",
+              "nativeQueryRef": "Total Seasons"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Matches"
+                    }
+                  },
+                  "Property": "Total Franchises"
+                }
+              },
+              "queryRef": "Matches.Total Franchises",
+              "nativeQueryRef": "Total Franchises"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Matches"
+                    }
+                  },
+                  "Property": "Total Venues"
+                }
+              },
+              "queryRef": "Matches.Total Venues",
+              "nativeQueryRef": "Total Venues"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Matches"
+                    }
+                  },
+                  "Property": "Average Runs Margin"
+                }
+              },
+              "queryRef": "Matches.Average Runs Margin",
+              "nativeQueryRef": "Average Runs Margin"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Matches"
+                    }
+                  },
+                  "Property": "Average Wickets Margin"
+                }
+              },
+              "queryRef": "Matches.Average Wickets Margin",
+              "nativeQueryRef": "Average Wickets Margin"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

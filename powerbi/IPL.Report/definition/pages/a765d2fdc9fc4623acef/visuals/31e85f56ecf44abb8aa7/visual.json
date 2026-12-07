@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "31e85f56ecf44abb8aa7",
+  "position": {
+    "x": 24,
+    "y": 425,
+    "z": 4274,
+    "width": 600,
+    "height": 270,
+    "tabOrder": 4274
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Matches"
+                    }
+                  },
+                  "Property": "season"
+                }
+              },
+              "queryRef": "Matches.season",
+              "nativeQueryRef": "season",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Matches"
+                    }
+                  },
+                  "Property": "Average Runs Margin"
+                }
+              },
+              "queryRef": "Matches.Average Runs Margin",
+              "nativeQueryRef": "Average Runs Margin"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

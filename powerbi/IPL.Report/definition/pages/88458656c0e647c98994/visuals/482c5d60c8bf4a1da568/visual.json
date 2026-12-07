@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "482c5d60c8bf4a1da568",
+  "position": {
+    "x": 24,
+    "y": 455,
+    "z": 4574,
+    "width": 600,
+    "height": 240,
+    "tabOrder": 4574
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Matches"
+                    }
+                  },
+                  "Property": "city"
+                }
+              },
+              "queryRef": "Matches.city",
+              "nativeQueryRef": "city",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Matches"
+                    }
+                  },
+                  "Property": "Match Count"
+                }
+              },
+              "queryRef": "Matches.Match Count",
+              "nativeQueryRef": "Match Count"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

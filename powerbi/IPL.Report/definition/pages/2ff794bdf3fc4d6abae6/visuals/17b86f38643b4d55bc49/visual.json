@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "17b86f38643b4d55bc49",
+  "position": {
+    "x": 274,
+    "y": 20,
+    "z": 474,
+    "width": 400,
+    "height": 95,
+    "tabOrder": 474
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TeamMatches"
+                    }
+                  },
+                  "Property": "team"
+                }
+              },
+              "queryRef": "TeamMatches.team",
+              "nativeQueryRef": "team",
+              "active": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

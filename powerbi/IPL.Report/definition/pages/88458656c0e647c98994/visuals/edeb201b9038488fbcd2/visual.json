@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "edeb201b9038488fbcd2",
+  "position": {
+    "x": 1070,
+    "y": 16,
+    "z": 1230,
+    "width": 198,
+    "height": 75,
+    "tabOrder": 1230
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Matches"
+                    }
+                  },
+                  "Property": "super_over"
+                }
+              },
+              "queryRef": "Matches.super_over",
+              "nativeQueryRef": "super_over",
+              "active": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

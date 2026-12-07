@@ -1,0 +1,14 @@
+{
+  "name": "IPL Intelligence",
+  "dataColors": [
+    "#176B87",
+    "#14A3A0",
+    "#EAA63B",
+    "#7D8DB4",
+    "#326AF1",
+    "#B86CE2"
+  ],
+  "background": "#F6F8FC",
+  "foreground": "#15243A",
+  "tableAccent": "#176B87"
+}

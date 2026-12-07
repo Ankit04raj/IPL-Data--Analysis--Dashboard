@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "c25d652c98714ea1b9c6",
+  "position": {
+    "x": 440,
+    "y": 16,
+    "z": 600,
+    "width": 198,
+    "height": 75,
+    "tabOrder": 600
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Matches"
+                    }
+                  },
+                  "Property": "venue"
+                }
+              },
+              "queryRef": "Matches.venue",
+              "nativeQueryRef": "venue",
+              "active": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "d778cc4574f04e549cd6",
+  "position": {
+    "x": 24,
+    "y": 260,
+    "z": 2624,
+    "width": 600,
+    "height": 435,
+    "tabOrder": 2624
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TeamMatches"
+                    }
+                  },
+                  "Property": "team"
+                }
+              },
+              "queryRef": "TeamMatches.team",
+              "nativeQueryRef": "team",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TeamMatches"
+                    }
+                  },
+                  "Property": "Wins"
+                }
+              },
+              "queryRef": "TeamMatches.Wins",
+              "nativeQueryRef": "Wins"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

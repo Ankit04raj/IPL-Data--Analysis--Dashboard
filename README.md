@@ -27,274 +27,61 @@ The project demonstrates practical data analysis skills using Python and visuali
 
 ---
 
-# 📂 Repository Structure
+## IPL Intelligence v3 — updated portfolio project
 
-```
-IPL-Data-Analysis-Dashboard/
-│
-├── IPL.ipynb
-├── ipl-matches.csv
-├── README.md
-│
-├── 01_missing_values.png
-├── 02_matches_per_season.png
-├── 03_team_wins.png
-├── 04_toss_analysis.png
-├── 05_win_type.png
-├── 06_venue_analysis.png
-├── 07_potm.png
-├── 08_team_over_years.png
-├── 09_avg_margin.png
-├── 10_day_distribution.png
-└── 11_h2h_heatmap.png
-```
+**Live dashboard:** https://ipl-intelligence-ankit-raj.ceruleansandpiper8.chatgpt.site
 
----
+The original notebook and original dataset remain preserved. The new snapshot covers **1,243 matches, 19 seasons (2008–2026), 15 normalized franchises and 40 archive venue labels**, ending on 31 May 2026. 1,234 matches were decisive. Source: [Cricsheet IPL JSON archive](https://cricsheet.org/downloads/ipl_json.zip), [ODC Attribution License](docs/DATA_LICENSE.txt). Map outlines: [Natural Earth public domain](https://www.naturalearthdata.com/about/terms-of-use/); city points are approximate centers, not stadium coordinates.
 
-# 🛠️ Technologies Used
+### Features
+- Reference-inspired dark dashboard: seven slicers, five KPI cards, season trends, top winners, outcomes, toss, venues, regional city map, team trends, separate run/wicket margins, player awards and dynamic insights.
+- All original EDA themes retained, including missing data, weekday/month, head-to-head and player award analysis. Updated notebook and 12 plots generated from the same match archive.
+- SQL: three tables, ten analytics views and actual query results in the web dashboard.
+- Power BI: editable PBIP with four report pages, 24 visual definitions and 16 DAX measures; embedded data, no absolute local CSV paths. Desktop rendering and refresh require Windows Power BI Desktop.
+- Future-match scenarios: pre-toss and post-toss probability modes, rolling chronological validation, feature contributions, baseline comparison.
+- In-match manual chase probability and first innings score projection, historical chase replays. No live score feed.
 
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- Plotly
-- Jupyter Notebook
+### Evaluation (2026 retrospective)
+| Model | Sample | Result |
+|---|---:|---|
+| Before toss | 73 decisive matches | 50/50 baseline selected in rolling validation (Brier 0.250) |
+| After toss | 73 decisive matches | 61.64% accuracy, Brier 0.24686 |
+| In-match chase | 1,232 over-end states | 81.33% accuracy, Brier 0.12136 |
+| First innings projection | 1,255 over-end states | 18.32 runs MAE |
 
----
+Rolling candidate selection uses 2019–2025 with past-only features; 2026 metrics are retrospective and not prospective guarantees. Over-end states are correlated within matches. Inference coefficients are refitted on all available records. No verified 2027 schedule, current playing XI, roster or score feed is connected; future scenarios are hypothetical and conditional on a decisive result. Results support modest rather than high pre-match confidence. Original audit: [AUDIT.md](AUDIT.md).
 
-# 📊 Analysis Performed
-
-✔ Data Cleaning
-
-✔ Missing Value Analysis
-
-✔ Matches Per Season
-
-✔ Team Wins Analysis
-
-✔ Toss Analysis
-
-✔ Winning Type Analysis
-
-✔ Venue Analysis
-
-✔ Player of the Match Analysis
-
-✔ Team Performance Across Seasons
-
-✔ Average Winning Margin
-
-✔ Day vs Night Match Distribution
-
-✔ Head-to-Head Heatmap
-
----
-
-# 📷 Dashboard Visualizations
-
-## Missing Value Analysis
-
-![Missing Values](01_missing_values.png)
-
----
-
-## Matches Played Per Season
-
-![Matches Per Season](02_matches_per_season.png)
-
----
-
-## Team Wins
-
-![Team Wins](03_team_wins.png)
-
----
-
-## Toss Analysis
-
-![Toss Analysis](04_toss_analysis.png)
-
----
-
-## Win Type Analysis
-
-![Win Type](05_win_type.png)
-
----
-
-## Venue Analysis
-
-![Venue Analysis](06_venue_analysis.png)
-
----
-
-## Player of the Match Awards
-
-![POTM](07_potm.png)
-
----
-
-## Team Performance Over Years
-
-![Team Performance](08_team_over_years.png)
-
----
-
-## Average Winning Margin
-
-![Average Margin](09_avg_margin.png)
-
----
-
-## Day vs Night Match Distribution
-
-![Day Distribution](10_day_distribution.png)
-
----
-
-## Head-to-Head Heatmap
-
-![Heatmap](11_h2h_heatmap.png)
-
----
-
-# 📈 Key Insights
-
-- Mumbai Indians and Chennai Super Kings are among the most successful IPL teams.
-- The number of matches has increased significantly across seasons.
-- Winning the toss does not always guarantee winning the match.
-- Some venues host a significantly larger number of matches than others.
-- A few players dominate the Player of the Match awards.
-- Teams' performances have evolved across IPL seasons.
-
----
-
-# 💡 Skills Demonstrated
-
-- Exploratory Data Analysis (EDA)
-- Data Cleaning
-- Statistical Analysis
-- Data Visualization
-- Python Programming
-- Business Insight Generation
-- Sports Analytics
-
----
-
-# ⚙️ Installation
-
-Clone the repository
+### Run and update
 
 ```bash
-git clone https://github.com/Ankit04raj/IPL-Data--Analysis--Dashboard.git
+pip install -r requirements.txt
+python -m http.server 8000 --directory docs
+# Visit http://localhost:8000
+# Rebuild data, charts, SQL, ML, and Power BI from the latest archive:
+python refresh.py
+# Or use a specific downloaded snapshot:
+python refresh.py /path/to/ipl_json.zip
 ```
 
-Move into the project directory
+The refresh creates a new local snapshot; review the metrics and republish docs/ manually. The forecast models split by the latest available year, and scenarios model the start of the subsequent season. During an ongoing season the latest available year may be partial. No automatic refresh or live feed is configured.
 
-```bash
-cd IPL-Data--Analysis--Dashboard
-```
+### Repository structure
 
-Install dependencies
+| Path | Purpose |
+|---|---|
+| IPL.ipynb, ipl-matches.csv | Original 2008–2022 EDA |
+| IPL_Analysis_2026.ipynb, analysis.py | Reproducible updated EDA |
+| matches_cricsheet.csv | Attributed updated match snapshot |
+| visualizations/original, visualizations/updated | Original and regenerated charts |
+| docs/ | Self-contained browser dashboard |
+| sql/ | SQLite database and analytics queries |
+| powerbi/ | Editable PBIP project and CSV tables |
+| refresh.py, update_data.py, train.py | Data extraction and build orchestration |
+| forecast.py, ball_models.py | Chronological prediction and evaluation |
+| build_analytics.py, build_powerbi.py | SQL and report generators |
 
-```bash
-pip install pandas numpy matplotlib plotly notebook
-```
+### Future work
+Add licensed current roster / playing XI, venue conditions and fixture feed; evaluate player-level features on rolling seasons and hold a new season untouched for prospective evaluation. Add a permitted score provider, automated refresh with data checks, monitoring and deployment. Validate the PBIP in Desktop and publish to Power BI Service if access is available.
 
-Launch Jupyter Notebook
-
-```bash
-jupyter notebook
-```
-
-Open
-
-```
-IPL.ipynb
-```
-
-Run all cells.
-
----
-
-# 📌 Future Improvements
-
-- Interactive Plotly Dashboard
-- Streamlit Web App
-- Power BI Dashboard
-- Machine Learning Match Winner Prediction
-- Player Performance Dashboard
-- Live IPL Data Integration
-
----
-
-# 🤝 Contributing
-
-Contributions are welcome.
-
-1. Fork this repository.
-2. Create a feature branch.
-
-```bash
-git checkout -b feature-name
-```
-
-3. Commit your changes.
-
-```bash
-git commit -m "Added new feature"
-```
-
-4. Push your branch.
-
-```bash
-git push origin feature-name
-```
-
-5. Open a Pull Request.
-
----
-
-# 📚 Dataset
-
-The dataset contains historical IPL match records including:
-
-- Match Date
-- Season
-- Teams
-- Venue
-- Toss Winner
-- Match Winner
-- Winning Margin
-- Player of the Match
-
----
-
-# 👨‍💻 Author
-
-## Ankit Raj
-
-**B.Tech Data Science Undergraduate**
-
-### Connect with Me
-
-- 🔗 GitHub: https://github.com/Ankit04raj
-- 💼 LinkedIn: https://www.linkedin.com/in/ankit04raj/
-
----
-
-# ⭐ Support
-
-If you found this project useful,
-
-⭐ Star this repository
-
-🍴 Fork this repository
-
-📢 Share it with others
-
----
-
-## 🚀 Thank You for Visiting!
-
-*"Turning cricket data into actionable insights using Python and Data Analytics."*
+### Author
+Ankit Raj — B.Tech Data Science Undergraduate. [GitHub](https://github.com/Ankit04raj) · [LinkedIn](https://www.linkedin.com/in/ankit04raj/)

@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "ab181b11de7248b4ac9e",
+  "position": {
+    "x": 644,
+    "y": 425,
+    "z": 4894,
+    "width": 612,
+    "height": 270,
+    "tabOrder": 4894
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Matches"
+                    }
+                  },
+                  "Property": "season"
+                }
+              },
+              "queryRef": "Matches.season",
+              "nativeQueryRef": "season",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Matches"
+                    }
+                  },
+                  "Property": "Average Wickets Margin"
+                }
+              },
+              "queryRef": "Matches.Average Wickets Margin",
+              "nativeQueryRef": "Average Wickets Margin"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

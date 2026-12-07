@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "f2f37d3d1c4a4463834f",
+  "position": {
+    "x": 644,
+    "y": 135,
+    "z": 1994,
+    "width": 612,
+    "height": 270,
+    "tabOrder": 1994
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Awards"
+                    }
+                  },
+                  "Property": "player"
+                }
+              },
+              "queryRef": "Awards.player",
+              "nativeQueryRef": "player",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Awards"
+                    }
+                  },
+                  "Property": "Award Count"
+                }
+              },
+              "queryRef": "Awards.Award Count",
+              "nativeQueryRef": "Award Count"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

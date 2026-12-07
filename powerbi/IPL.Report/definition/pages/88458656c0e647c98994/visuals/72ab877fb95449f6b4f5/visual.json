@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "72ab877fb95449f6b4f5",
+  "position": {
+    "x": 650,
+    "y": 16,
+    "z": 810,
+    "width": 198,
+    "height": 75,
+    "tabOrder": 810
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Matches"
+                    }
+                  },
+                  "Property": "toss_decision"
+                }
+              },
+              "queryRef": "Matches.toss_decision",
+              "nativeQueryRef": "toss_decision",
+              "active": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

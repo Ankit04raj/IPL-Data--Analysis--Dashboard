@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "baa78be1b79540108e2f",
+  "position": {
+    "x": 24,
+    "y": 135,
+    "z": 1374,
+    "width": 600,
+    "height": 270,
+    "tabOrder": 1374
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Matches"
+                    }
+                  },
+                  "Property": "toss_decision"
+                }
+              },
+              "queryRef": "Matches.toss_decision",
+              "nativeQueryRef": "toss_decision",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Matches"
+                    }
+                  },
+                  "Property": "Toss Win %"
+                }
+              },
+              "queryRef": "Matches.Toss Win %",
+              "nativeQueryRef": "Toss Win %"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

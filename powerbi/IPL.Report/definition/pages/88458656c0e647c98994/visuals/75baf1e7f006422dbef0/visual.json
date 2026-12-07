@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "75baf1e7f006422dbef0",
+  "position": {
+    "x": 644,
+    "y": 215,
+    "z": 2794,
+    "width": 612,
+    "height": 228,
+    "tabOrder": 2794
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Matches"
+                    }
+                  },
+                  "Property": "weekday"
+                }
+              },
+              "queryRef": "Matches.weekday",
+              "nativeQueryRef": "weekday",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Matches"
+                    }
+                  },
+                  "Property": "Match Count"
+                }
+              },
+              "queryRef": "Matches.Match Count",
+              "nativeQueryRef": "Match Count"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
